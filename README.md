@@ -75,7 +75,7 @@ SafeComment/
 ### Clone Repository
 
 ```bash
-git clone https://github.com/kulalkarthik013-wq,/SafeComment.git
+git clone https://github.com/kulalkarthik013-wq/SafeComment.git
 cd SafeComment
 ```
 
@@ -329,7 +329,7 @@ This project is licensed under the MIT License.
 
 **Karthik s Kulal**
 
-GitHub: https://github.com/kulalkarthik013-wq,
+GitHub: https://github.com/kulalkarthik013-wq
 
 ---
 
