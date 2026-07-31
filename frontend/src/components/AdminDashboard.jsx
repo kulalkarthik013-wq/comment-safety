@@ -11,60 +11,90 @@ function AdminDashboard() {
     spam: 0,
     abusive: 0,
   });
+ 
 
   const [comments, setComments] = useState([]);
-  const [loading, setLoading] = useState(true);
+const [allComments, setAllComments] = useState([]);
+const [search, setSearch] = useState("");
 
-  const loadDashboard = async () => {
-    try {
-      const [statsResponse, commentsResponse] =
-        await Promise.all([
-          axios.get(`${API}/comments/stats`),
-          axios.get(`${API}/comments/all`),
-        ]);
+const handleSearch = () => {
+  const keyword = search.trim().toLowerCase();
 
-      setStats(statsResponse.data);
-      setComments(commentsResponse.data);
-
-    } catch (error) {
-      console.error("Dashboard loading failed:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadDashboard();
-  }, []);
-
-  const deleteComment = async (id) => {
-    try {
-      await axios.delete(`${API}/comments/${id}`);
-
-      setComments((previous) =>
-        previous.filter(
-          (comment) => comment.id !== id
-        )
-      );
-
-      setStats((previous) => ({
-        ...previous,
-        total: Math.max(0, previous.total - 1),
-      }));
-
-    } catch (error) {
-      console.error("Delete failed:", error);
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="dashboard-loading">
-        Loading dashboard...
-      </div>
-    );
+  // Empty search → show all comments
+  if (!keyword) {
+    setComments(allComments);
+    return;
   }
 
+  const filteredComments = allComments.filter(
+    (comment) =>
+      comment.username?.toLowerCase().includes(keyword) ||
+      comment.comment_text?.toLowerCase().includes(keyword) ||
+      comment.category?.toLowerCase().includes(keyword) ||
+      comment.status?.toLowerCase().includes(keyword)
+  );
+
+  setComments(filteredComments);
+};
+
+
+const loadDashboard = async () => {
+  try {
+    const [statsResponse, commentsResponse] =
+      await Promise.all([
+        axios.get(`${API}/comments/stats`),
+        axios.get(`${API}/comments/all`),
+      ]);
+
+    setStats(statsResponse.data);
+
+    // Store original complete list
+    setAllComments(commentsResponse.data);
+
+    // Display list
+    setComments(commentsResponse.data);
+
+  } catch (error) {
+    console.error("Dashboard loading failed:", error);
+  } finally {
+    setLoading(false);
+  }
+};
+
+
+useEffect(() => {
+  loadDashboard();
+}, []);
+
+
+const deleteComment = async (id) => {
+  try {
+    await axios.delete(`${API}/comments/${id}`);
+
+    // Remove from displayed comments
+    setComments((previous) =>
+      previous.filter(
+        (comment) => comment.id !== id
+      )
+    );
+
+    // Also remove from original comments
+    setAllComments((previous) =>
+      previous.filter(
+        (comment) => comment.id !== id
+      )
+    );
+
+    // Update total
+    setStats((previous) => ({
+      ...previous,
+      total: Math.max(0, previous.total - 1),
+    }));
+
+  } catch (error) {
+    console.error("Delete failed:", error);
+  }
+};
   return (
     <div className="dashboard">
 
@@ -199,7 +229,20 @@ function AdminDashboard() {
         </div>
 
       </div>
+    
 
+<div className="search-box">
+    <input
+        type="text"
+        placeholder="Search username, comment..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+    />
+
+    <button onClick={handleSearch}>
+        🔍 Search
+    </button>
+</div>
 
       {/* ================================= */}
       {/* HISTORY */}

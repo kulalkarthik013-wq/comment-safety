@@ -17,3 +17,10 @@ class Comment(Base):
     reason = Column(String(255), nullable=True)
 
     created_at = Column(DateTime, default=datetime.utcnow)
+
+    # --- New Features: Social Media & Website Links ---
+    # These are nullable=True because providing them is optional
+    website_url = Column(String(255), nullable=True)
+    twitter_handle = Column(String(50), nullable=True)
+    github_handle = Column(String(50), nullable=True)
+    linkedin_url = Column(String(255), nullable=True)

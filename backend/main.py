@@ -7,6 +7,7 @@ from database import engine, get_db, Base
 from models import Comment
 from schemas import CommentCreate, CommentResponse
 from moderation import moderate_comment
+from sqlalchemy import or_
 
 
 # Create database tables
@@ -222,7 +223,26 @@ def get_comments(
     )
 
     return comments
+@app.get("/comments/search", response_model=list[CommentResponse])
+def search_comments(
+    query: str,
+    db: Session = Depends(get_db)
+):
+    comments = (
+        db.query(Comment)
+        .filter(
+            or_(
+                Comment.username.ilike(f"%{query}%"),
+                Comment.comment_text.ilike(f"%{query}%"),
+                Comment.status.ilike(f"%{query}%"),
+                Comment.category.ilike(f"%{query}%")
+            )
+        )
+        .order_by(Comment.created_at.desc())
+        .all()
+    )
 
+    return comments
 
 @app.get("/comments/all", response_model=list[CommentResponse])
 def get_all_comments(
@@ -326,3 +346,12 @@ def delete_comment(
     return {
         "message": "Comment deleted successfully"
     }
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        "main:app",
+        host="127.0.0.1",
+        port=8000,
+        reload=True
+    )

@@ -36,5 +36,9 @@ export const getStats = async () => {
 
   return response.data;
 };
+export const searchComments = async (query) => {
+    const response = await api.get(`/comments/search?query=${query}`);
+    return response.data;
+};
 
 export default api;

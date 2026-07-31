@@ -1062,3 +1062,258 @@ button:disabled {
   }
 
 }
+/* =========================================
+ADD SOCIAL LINKS PAGE - CUSTOM STYLES
+========================================= */
+
+/* Main Containers */
+.social-page-wrapper {
+max-width: 600px;
+margin: 40px auto;
+padding: 2rem;
+background: #ffffff;
+border: 1px solid #e5e7eb;
+border-radius: 1rem;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.success-content {
+text-align: center;
+padding: 2rem;
+}
+
+/* Typography */
+.social-page-wrapper h2 {
+font-size: 1.5rem;
+font-weight: 700;
+color: #111827;
+margin-bottom: 1rem;
+}
+
+.social-page-wrapper p {
+color: #4b5563;
+line-height: 1.6;
+margin-bottom: 1.5rem;
+}
+
+/* Form Elements */
+.creative-input {
+width: 100%;
+padding: 1rem;
+border: 1px solid #d1d5db;
+border-radius: 0.5rem;
+margin-top: 0.5rem;
+font-size: 1rem;
+}
+
+.creative-input:focus {
+border-color: #0d9488;
+outline: none;
+box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+/* Buttons */
+.btn-creative {
+width: 100%;
+padding: 1rem;
+background-color: #0d9488;
+color: white;
+border: none;
+border-radius: 0.5rem;
+font-weight: 600;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.5rem;
+transition: background 0.2s;
+}
+
+.btn-creative:hover {
+background-color: #0f766e;
+}
+
+.btn-creative:disabled {
+opacity: 0.7;
+cursor: not-allowed;
+}
+
+/* Status Boxes */
+.integration-key-box {
+background: #f9fafb;
+border: 1px solid #e5e7eb;
+padding: 1rem;
+border-radius: 0.5rem;
+margin: 1.5rem 0;
+font-family: monospace;
+color: #0d9488;
+}
+
+.social-page-wrapper {
+max-width: 600px;
+margin: 40px auto;
+padding: 2rem;
+background: #ffffff;
+border: 1px solid #e5e7eb;
+border-radius: 1rem;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.success-content {
+text-align: center;
+padding: 2rem;
+}
+
+.social-page-wrapper h2 {
+font-size: 1.5rem;
+font-weight: 700;
+color: #111827;
+margin-bottom: 1rem;
+}
+
+.social-page-wrapper p {
+color: #4b5563;
+line-height: 1.6;
+margin-bottom: 1.5rem;
+}
+
+.creative-input {
+width: 100%;
+padding: 1rem;
+border: 1px solid #d1d5db;
+border-radius: 0.5rem;
+margin-top: 0.5rem;
+font-size: 1rem;
+}
+
+.creative-input:focus {
+border-color: #0d9488;
+outline: none;
+box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+.btn-creative {
+width: 100%;
+padding: 1rem;
+background-color: #0d9488;
+color: white;
+border: none;
+border-radius: 0.5rem;
+font-weight: 600;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.5rem;
+transition: background 0.2s;
+}
+
+.btn-creative:hover {
+background-color: #0f766e;
+}
+
+.btn-creative:disabled {
+opacity: 0.7;
+cursor: not-allowed;
+}
+
+.integration-key-box {
+background: #f9fafb;
+border: 1px solid #e5e7eb;
+padding: 1rem;
+border-radius: 0.5rem;
+margin: 1.5rem 0;
+font-family: monospace;
+color: #0d9488;
+}
+/* STREAMING_CHUNK:Appending custom toast animation utilities... */
+
+@keyframes enter {
+from {
+opacity: var(--tw-enter-opacity, 1);
+transform: translateY(var(--tw-enter-translate-y, 0));
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.animate-in {
+animation: enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-in {
+--tw-enter-opacity: 0;
+}
+
+.slide-in-from-bottom-5 {
+--tw-enter-translate-y: 1.25rem;
+}
+
+/* Sidebar scrollbar */
+::-webkit-scrollbar {
+width: 6px;
+}
+::-webkit-scrollbar-track {
+background: transparent;
+}
+::-webkit-scrollbar-thumb {
+background: #e2e8f0;
+border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #cbd5e1;
+}
+/* ==========================
+   Search Bar
+========================== */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px 15px;
+    font-size: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 8px rgba(37, 99, 235, 0.2);
+}
+
+.search-box button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+    .search-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+}

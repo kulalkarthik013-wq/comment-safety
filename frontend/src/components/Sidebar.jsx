@@ -1,3 +1,5 @@
+import React from "react";
+
 function Sidebar({ activePage, setActivePage }) {
   return (
     <aside className="sidebar">
@@ -14,7 +16,6 @@ function Sidebar({ activePage, setActivePage }) {
       </div>
 
       <div className="sidebar-menu">
-
         <p className="menu-title">
           MAIN
         </p>
@@ -71,18 +72,32 @@ function Sidebar({ activePage, setActivePage }) {
           SYSTEM
         </p>
 
+        
+
+        <p className="menu-title settings-title">
+          EXTENSIONS
+        </p>
+        
         <button
-          className="sidebar-item"
-          onClick={() => alert("Settings coming soon")}
+          className={
+            activePage === "social-links"
+              ? "sidebar-item active"
+              : "sidebar-item"
+          }
+          onClick={() => setActivePage("social-links")}
+          style={{ 
+            backgroundColor: activePage === "social-links" ? '' : 'rgba(16, 152, 154, 0.1)', 
+            color: activePage === "social-links" ? '' : '#10989A',
+            border: activePage === "social-links" ? '' : '1px dashed rgba(16, 152, 154, 0.5)'
+          }}
         >
-          <span>⚙️</span>
-          Settings
+          <span>🔗</span>
+          Add Social Links
         </button>
 
       </div>
 
       <div className="sidebar-footer">
-
         <div className="admin-avatar">
           A
         </div>
@@ -91,7 +106,6 @@ function Sidebar({ activePage, setActivePage }) {
           <strong>Administrator</strong>
           <span>Admin</span>
         </div>
-
       </div>
 
     </aside>
